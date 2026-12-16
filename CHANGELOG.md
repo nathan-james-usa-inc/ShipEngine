@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `ShipEngine` will be documented in this file.
+All notable changes to `ShipEngine` will be documented in this file
 
 ## v4.0.0 2026-12-16
 
