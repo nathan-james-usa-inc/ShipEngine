@@ -21,7 +21,7 @@ class CreateShipEngineRequestLogTable extends Migration
             $table->string('http_method', 10)
                 ->index();
             // Status code (e.g. 200, 204, 429)
-            $table->smallInteger('response_code', autoIncrement: false, unsigned: true)
+            $table->unsignedSmallInteger('response_code')
                 ->nullable()
                 ->index();
             // The entire JSON encoded payload of the request
@@ -35,12 +35,12 @@ class CreateShipEngineRequestLogTable extends Migration
                 ->nullable();
             // When the request was resolved to the millisecond
             $table->timestamp('occurred_at', 3)->index();
-            $table->timestamps(precision: 3);
+            $table->timestamps(3);
         });
     }
 
     public function down()
     {
-        Schema::drop(config('shipengine.request_table_name'));
+        Schema::drop(config('shipengine.request_log_table_name'));
     }
 }
