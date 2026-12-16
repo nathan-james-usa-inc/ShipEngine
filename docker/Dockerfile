@@ -1,13 +1,14 @@
-FROM php:8.4-fpm
+FROM php:8.6-fpm
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y curl zip unzip libonig-dev
+RUN apt-get update && apt-get install -y curl git zip unzip libonig-dev
 
 # Clear cache
 RUN apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install PHP extensions
-RUN docker-php-ext-install mbstring
+RUN docker-php-ext-install pdo_mysql && \
+    if ! php -m | grep -qx mbstring; then docker-php-ext-install mbstring; fi
 
 # Optionally install XDebug
 ARG WITH_XDEBUG=false
