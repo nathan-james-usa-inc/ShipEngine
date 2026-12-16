@@ -2,46 +2,84 @@ name: run-tests
 
 on:
   push:
-    branches: [main, 3.x, 2.x, 1.x]
+    branches: [main, 4.x, 3.x, 2.x, 1.x]
   pull_request:
-    branches: [main, 3.x, 2.x, 1.x]
+    branches: [main, 4.x, 3.x, 2.x, 1.x]
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    name: PHP ${{ matrix.php }} / Laravel ${{ matrix.laravel }}${{ matrix.lowest && ' (prefer lowest)' || '' }}
+    runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest]
-        php: [8.0, 8.1]
-        laravel: [8.*, 9.*, 10.*]
-        stability: [prefer-stable]
         include:
-          - laravel: 8.*
-          - laravel: 9.*
-          - laravel: 10.*
+          - { php: '8.1', laravel: '9', testbench: '^7.60' }
+          - { php: '8.2', laravel: '9', testbench: '^7.60' }
+          - { php: '8.1', laravel: '10', testbench: '^8.41' }
+          - { php: '8.3', laravel: '10', testbench: '^8.41' }
+          - { php: '8.2', laravel: '11', testbench: '^9.20' }
+          - { php: '8.4', laravel: '11', testbench: '^9.20' }
+          - { php: '8.2', laravel: '12', testbench: '^10.14' }
+          - { php: '8.5', laravel: '12', testbench: '^10.14' }
+          - { php: '8.3', laravel: '13', testbench: '^11.4' }
+          - { php: '8.6', laravel: '13', testbench: '^11.4' }
+          - { php: '8.1', laravel: '9', testbench: '^7.60', lowest: true }
 
-    name: P${{ matrix.php }} - L${{ matrix.laravel }} - ${{ matrix.stability }} - ${{ matrix.os }}
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: shipengine_test
+          MYSQL_USER: shipengine
+          MYSQL_PASSWORD: shipengine
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping --host=127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=12
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+      - uses: actions/checkout@v7
 
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: curl, mbstring
+          extensions: mbstring, pdo_mysql
           coverage: none
-
-      - name: Setup problem matchers
-        run: |
-          echo "::add-matcher::${{ runner.tool_cache }}/php.json"
-          echo "::add-matcher::${{ runner.tool_cache }}/phpunit.json"
+          tools: composer:2.11.4
+          ini-values: error_reporting=E_ALL
 
       - name: Install dependencies
+        id: dependencies
+        env:
+          LARAVEL_MAJOR: ${{ matrix.laravel }}
+          LARAVEL_VERSION: ${{ matrix.php == '8.6' && '^13.44' || format('^{0}.0', matrix.laravel) }}
+          TESTBENCH_VERSION: ${{ matrix.testbench }}
+          LOWEST_FLAG: ${{ matrix.lowest && '--prefer-lowest' || '' }}
         run: |
-          composer update --${{ matrix.stability }} --prefer-dist --no-interaction
+          composer require --dev --no-update --no-interaction "laravel/framework:${LARAVEL_VERSION}" "orchestra/testbench:${TESTBENCH_VERSION}"
+          # Composer advisories block all releases on these legacy Laravel lines.
+          if [ "$LARAVEL_MAJOR" -le 11 ]; then
+            export COMPOSER_POLICY_ADVISORIES_BLOCK=0
+          fi
+          composer update ${LOWEST_FLAG:+"$LOWEST_FLAG"} --prefer-dist --no-interaction
 
-      - name: Execute tests
+      - name: Run tests
+        env:
+          SHIPENGINE_TEST_DB_PORT: ${{ job.services.mysql.ports[3306] }}
+          SHIPENGINE_TEST_DB_USERNAME: shipengine
+          SHIPENGINE_TEST_DB_PASSWORD: shipengine
         run: composer test
+
+      - name: Check code style
+        if: ${{ !cancelled() && matrix.php == '8.6' && steps.dependencies.outcome == 'success' }}
+        run: composer style
+
+      - name: Run PHPStan
+        if: ${{ !cancelled() && matrix.php == '8.6' && steps.dependencies.outcome == 'success' }}
+        run: composer analyse
