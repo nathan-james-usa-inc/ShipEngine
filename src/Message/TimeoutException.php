@@ -18,7 +18,7 @@ final class TimeoutException extends ShipEngineException
      */
     public function __construct(
         int $retryAfter,
-        string $source = null,
+        ?string $source = null,
         string|null $requestId = null
     ) {
         parent::__construct(

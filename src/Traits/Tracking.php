@@ -18,7 +18,7 @@ trait Tracking
     public function getTrackingInformation(
         string $carrier_code,
         string $tracking_number,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|TrackingInformation {
         $config = $this->config->merge($config);
         $response = ShipEngineClient::get(
@@ -41,7 +41,7 @@ trait Tracking
     public function startTrackingPackage(
         string $carrier_code,
         string $tracking_number,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|null {
         return ShipEngineClient::post(
             "tracking/start?carrier_code=$carrier_code&tracking_number=$tracking_number",
@@ -57,7 +57,7 @@ trait Tracking
     public function stopTrackingPackage(
         string $carrier_code,
         string $tracking_number,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|null {
         return ShipEngineClient::post(
             "tracking/stop?carrier_code=$carrier_code&tracking_number=$tracking_number",

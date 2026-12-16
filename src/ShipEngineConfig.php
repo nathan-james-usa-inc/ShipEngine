@@ -74,7 +74,7 @@ final class ShipEngineConfig implements \JsonSerializable, Arrayable
      *
      * @param array|ShipEngineConfig|null $newConfig
      *
-     * @return $this
+     * @return ShipEngineConfig
      * @throws Exception
      */
     public function merge(array|ShipEngineConfig|null $newConfig = null): ShipEngineConfig

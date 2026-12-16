@@ -6,7 +6,6 @@ use AlwaysOpen\ShipEngine\Message\RateLimitExceededException;
 use AlwaysOpen\ShipEngine\Message\ShipEngineException;
 use AlwaysOpen\ShipEngine\Models\RequestLog;
 use DateInterval;
-use Exception;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\Psr7\Request;
@@ -45,7 +44,7 @@ class ShipEngineClient
      * @return array|null
      * @throws GuzzleException
      */
-    public static function post(string $path, ShipEngineConfig $config, array $body = null): array|null
+    public static function post(string $path, ShipEngineConfig $config, ?array $body = null): array|null
     {
         return self::sendRequestWithRetries('POST', $path, $body, $config);
     }
@@ -60,7 +59,7 @@ class ShipEngineClient
      * @return array|null
      * @throws GuzzleException
      */
-    public static function patch(string $path, ShipEngineConfig $config, array $body = null): array|null
+    public static function patch(string $path, ShipEngineConfig $config, ?array $body = null): array|null
     {
         return self::sendRequestWithRetries('PATCH', $path, $body, $config);
     }
@@ -75,7 +74,7 @@ class ShipEngineClient
      * @return array|null
      * @throws GuzzleException
      */
-    public static function put(string $path, ShipEngineConfig $config, array $body = null): array|null
+    public static function put(string $path, ShipEngineConfig $config, ?array $body = null): array|null
     {
         return self::sendRequestWithRetries('PUT', $path, $body, $config);
     }
@@ -163,11 +162,15 @@ class ShipEngineClient
             'Accept' => 'application/json',
         ];
 
-        $client = new Client([
+        $clientOptions = [
             'base_uri' => $config->baseUrl,
             'timeout' => $config->timeoutTotal->s,
             'max_retry_attempts' => $config->retries,
-        ]);
+        ];
+        if (app()->bound('shipengine.http_handler')) {
+            $clientOptions['handler'] = app('shipengine.http_handler');
+        }
+        $client = new Client($clientOptions);
 
         $versioned_path = self::buildVersionedUrlPath($path);
 
@@ -181,9 +184,8 @@ class ShipEngineClient
         );
 
         $requestLog = RequestLog::makeFromGuzzle($request);
-        if (! is_null($requestLog->body)) {
-            $requestLog->body = json_encode($requestLog->body);
-        }
+        // The logger casts JSON columns on write. Decode the payload before assigning it.
+        $requestLog->body = json_decode((string) $encoded_body, true) ?? (string) $encoded_body;
 
         try {
             $response = null;
@@ -204,7 +206,7 @@ class ShipEngineClient
             $requestLog->exception = substr($err->getMessage(), 0, config('shipengine.request_log_table_exception_length'));
 
             throw $err;
-        } catch (Exception|Throwable  $err) {
+        } catch (Throwable $err) {
             $requestLog->exception = substr($err->getMessage(), 0, config('shipengine.request_log_table_exception_length'));
 
             throw new ShipEngineException(

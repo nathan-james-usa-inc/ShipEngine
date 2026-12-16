@@ -20,7 +20,7 @@ trait Tags
      * @throws GuzzleException|UnknownProperties
      */
     public function getTags(
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array {
         return $this->retrieveList(
             'tags',
@@ -38,7 +38,7 @@ trait Tags
      */
     public function createTag(
         string $tag_name,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|Tag {
         $config = $this->config->merge($config);
         $response = ShipEngineClient::post(
@@ -60,7 +60,7 @@ trait Tags
      */
     public function deleteTag(
         string $tag_name,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|null {
         return ShipEngineClient::delete(
             "tags/$tag_name",
@@ -76,7 +76,7 @@ trait Tags
     public function renameTag(
         string $tag_name,
         string $new_tag_name,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|null {
         return ShipEngineClient::put(
             "tags/$tag_name/$new_tag_name",

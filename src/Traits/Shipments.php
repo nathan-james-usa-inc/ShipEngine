@@ -25,7 +25,7 @@ trait Shipments
      */
     public function listShipments(
         array|null $params = null,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array {
         return $this->retrieveList(
             'shipments',
@@ -48,7 +48,7 @@ trait Shipments
      */
     public function createShipment(
         array|null $params = null,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array {
         $config = $this->config->merge($config);
 
@@ -80,7 +80,7 @@ trait Shipments
      */
     public function getShipmentByExternalID(
         string $external_id,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|Shipment {
         $config = $this->config->merge($config);
         $response = ShipEngineClient::get(
@@ -107,7 +107,7 @@ trait Shipments
      */
     public function parseShipment(
         array|null $params = null,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array {
         return ShipEngineClient::put(
             'shipments/recognize',
@@ -127,7 +127,7 @@ trait Shipments
      */
     public function getShipmentById(
         string $id,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|Shipment {
         $config = $this->config->merge($config);
 
@@ -157,7 +157,7 @@ trait Shipments
     public function updateShipmentById(
         string $id,
         array $params,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|Shipment {
         $config = $this->config->merge($config);
 
@@ -186,7 +186,7 @@ trait Shipments
      */
     public function cancelShipment(
         string $id,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|null {
         return ShipEngineClient::put(
             "shipments/$id/cancel",
@@ -208,7 +208,7 @@ trait Shipments
     public function getShipmentRates(
         string $id,
         array|null $params = null,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array {
         return ShipEngineClient::get(
             "shipments/$id/rates",
@@ -231,7 +231,7 @@ trait Shipments
     public function addTagToShipment(
         string $id,
         string $tag_name,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array {
         return ShipEngineClient::post(
             "shipments/$id/tags/$tag_name",
@@ -253,7 +253,7 @@ trait Shipments
     public function removeTagFromShipment(
         string $id,
         string $tag_name,
-        array|ShipEngineConfig $config = null,
+        array|ShipEngineConfig|null $config = null,
     ) : array|null {
         return ShipEngineClient::delete(
             "shipments/$id/tags/$tag_name",
