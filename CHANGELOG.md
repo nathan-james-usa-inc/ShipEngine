@@ -2,7 +2,7 @@
 
 All notable changes to `ShipEngine` will be documented in this file.
 
-## v4.0.0 (unreleased)
+## v4.0.0 2026-12-16
 
 - Raise the minimum PHP version to 8.1 and add support through PHP 8.6 and Laravel 13, with the existing DTOs and method contracts.
 - Require request logger `^4.0.1` from the `nathan-james-usa-inc` fork and preserve JSON object storage for request and response logs.
