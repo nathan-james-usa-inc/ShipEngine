@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<files version="1">
+ <file path="vendor/spatie/data-transfer-object/src/Reflection/DataTransferObjectProperty.php">
+  <line number="74" hash="53c7f42bed132e17de4daad64aa007f785812247">
+   <issue><![CDATA[ReflectionProperty::getDefaultValue() for a property without a default value is deprecated, use ReflectionProperty::hasDefaultValue() to check if the default value exists]]></issue>
+  </line>
+ </file>
+</files>
