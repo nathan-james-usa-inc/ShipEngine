@@ -8,8 +8,12 @@
         "laravel",
         "shipengine"
     ],
-    "homepage": "https://github.com/always-open/shipengine",
+    "homepage": "https://github.com/nathan-james-usa-inc/ShipEngine",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/nathan-james-usa-inc/ShipEngine/issues",
+        "source": "https://github.com/nathan-james-usa-inc/ShipEngine"
+    },
     "authors": [
         {
             "name": "Always Open",
@@ -18,29 +22,34 @@
         }
     ],
     "require": {
-        "php": "^8.4",
-        "always-open/laravel-request-logger": "3.x-dev",
+        "php": "^8.1",
+        "always-open/laravel-request-logger": "^4.0.1",
         "guzzlehttp/guzzle": "^7.4",
-        "illuminate/contracts": "^9.0|^10.0|^11.0|^12.0",
-        "illuminate/support": "^9.0|^10.0|^11.0|^12.0",
+        "illuminate/contracts": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "illuminate/support": "^9.0|^10.0|^11.0|^12.0|^13.0",
+        "psr/log": "^2.0 || ^3.0",
         "spatie/data-transfer-object": "^3.7",
-        "spatie/laravel-package-tools": "^1.15",
-        "symfony/property-access": "^6.0",
-        "symfony/serializer": "^6.0"
+        "spatie/laravel-package-tools": "^1.9.2",
+        "symfony/property-access": "^6.4 || ^7.4 || ^8.0",
+        "symfony/serializer": "^6.4 || ^7.4 || ^8.0"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.1",
-        "nunomaduro/collision": "^8.0",
-        "nunomaduro/larastan": "^3.0",
-        "orchestra/testbench": "^10.0",
-        "pestphp/pest": "^3.0",
-        "pestphp/pest-plugin-laravel": "^3.0",
+        "friendsofphp/php-cs-fixer": "^3.95.33",
+        "larastan/larastan": "^2.9 || ^3.16",
+        "nunomaduro/collision": "^6.4 || ^7.11 || ^8.5",
+        "orchestra/testbench": "^7.60 || ^8.41 || ^9.20 || ^10.14 || ^11.4",
         "phpstan/extension-installer": "^1.1",
-        "phpstan/phpstan-deprecation-rules": "^2.0",
-        "phpstan/phpstan-phpunit": "^2.0",
-        "phpunit/phpunit": "^11.0",
+        "phpstan/phpstan-deprecation-rules": "^1.0 || ^2.0",
+        "phpstan/phpstan-phpunit": "^1.0 || ^2.0",
+        "phpunit/phpunit": "^9.6 || ^10.5 || ^11.5 || ^12.5 || ^13.5",
         "spatie/laravel-ray": "^1.26"
     },
+    "repositories": [
+        {
+            "type": "git",
+            "url": "https://github.com/nathan-james-usa-inc/laravel-request-logger.git"
+        }
+    ],
     "autoload": {
         "psr-4": {
             "AlwaysOpen\\ShipEngine\\": "src",
@@ -53,21 +62,15 @@
         }
     },
     "scripts": {
-        "analyse": "vendor/bin/phpstan analyse",
-        "test": "vendor/bin/pest",
-        "test-coverage": "vendor/bin/pest coverage"
+        "analyse": "phpstan analyse src/ tests/Util/Foo.php --level=5 --memory-limit=512M",
+        "style": "php-cs-fixer check --config=.php_cs.dist.php --using-cache=no",
+        "test": "@php tests/run.php",
+        "test-coverage": "@test --coverage-text --coverage-html reports/coverage/html --coverage-clover build/logs/clover.xml"
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
             "phpstan/extension-installer": true
-        }
-    },
-    "repositories": {
-        "always-open/laravel-request-logger": {
-            "type": "vcs",
-            "url": "git@github.com:bluefyn-international/laravel-request-logger.git"
         }
     },
     "extra": {
@@ -80,6 +83,6 @@
             }
         }
     },
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true
 }
