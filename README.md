@@ -1,19 +1,25 @@
 # ShipEngine
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/always-open/shipengine.svg?style=flat-square)](https://packagist.org/packages/always-open/shipengine)
-[![GitHub Tests Action Status](https://img.shields.io/github/workflow/status/always-open/shipengine/run-tests?label=tests)](https://github.com/always-open/shipengine/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![GitHub Code Style Action Status](https://img.shields.io/github/workflow/status/always-open/shipengine/Check%20&%20fix%20styling?label=code%20style)](https://github.com/always-open/shipengine/actions?query=workflow%3A"Check+%26+fix+styling"+branch%3Amain)
-[![Total Downloads](https://img.shields.io/packagist/dt/always-open/shipengine.svg?style=flat-square)](https://packagist.org/packages/always-open/shipengine)
-<a href="https://codeclimate.com/github/always-open/ShipEngine/maintainability"><img src="https://api.codeclimate.com/v1/badges/6817ad06980c52a8343d/maintainability" /></a>
+[![Latest fork release](https://img.shields.io/github/v/tag/nathan-james-usa-inc/ShipEngine?sort=semver)](https://github.com/nathan-james-usa-inc/ShipEngine/tags)
+[![Tests and code quality](https://github.com/nathan-james-usa-inc/ShipEngine/actions/workflows/run-tests.yml/badge.svg)](https://github.com/nathan-james-usa-inc/ShipEngine/actions/workflows/run-tests.yml)
 
 Wrapper around ShipEngine API
 
 ## Installation
 
-You can install the package via composer:
+Add both fork repositories to the consuming application's `composer.json`. ShipEngine 4.x requires request logger 4.0.1 or later in the 4.x series.
+
+```json
+{
+    "repositories": [
+        {"type": "git", "url": "https://github.com/nathan-james-usa-inc/ShipEngine.git"},
+        {"type": "git", "url": "https://github.com/nathan-james-usa-inc/laravel-request-logger.git"}
+    ]
+}
+```
 
 ```bash
-composer require always-open/shipengine
+composer require 'always-open/shipengine:^4.0' --with-dependencies
 ```
 
 You can publish the config file with:
@@ -141,6 +147,8 @@ $shipengine->listShipments(config: ['asObject' => true]);
 ```
 
 ## Testing
+
+The request-log integration test runs the package migration in a dedicated MySQL test database. It recreates the schema, so use a database dedicated to these tests. The defaults are `shipengine_test` on `127.0.0.1:3306` with user `root` and no password. Override them with `SHIPENGINE_TEST_DB_DATABASE`, `SHIPENGINE_TEST_DB_HOST`, `SHIPENGINE_TEST_DB_PORT`, `SHIPENGINE_TEST_DB_USERNAME`, and `SHIPENGINE_TEST_DB_PASSWORD`.
 
 ```bash
 composer test
