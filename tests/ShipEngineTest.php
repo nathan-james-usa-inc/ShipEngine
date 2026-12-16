@@ -4,6 +4,7 @@ namespace AlwaysOpen\ShipEngine\Tests;
 
 use AlwaysOpen\ShipEngine\ShipEngine;
 use Orchestra\Testbench\TestCase as Orchestra;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * @covers \AlwaysOpen\ShipEngine\ShipEngineConfig
@@ -21,6 +22,7 @@ use Orchestra\Testbench\TestCase as Orchestra;
  * @covers \AlwaysOpen\ShipEngine\ShipEngineClient::sendRequest
  * @covers \AlwaysOpen\ShipEngine\ShipEngineClient::sendRequestWithRetries
  */
+#[CoversClass(ShipEngine::class)]
 final class ShipEngineTest extends Orchestra
 {
     public function testInstantiation(): void

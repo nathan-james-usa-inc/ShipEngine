@@ -4,11 +4,13 @@ namespace AlwaysOpen\ShipEngine\Tests\Util;
 
 use AlwaysOpen\ShipEngine\Util\IsoString;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @covers \AlwaysOpen\ShipEngine\Util\IsoString
  */
+#[CoversClass(IsoString::class)]
 final class IsoStringTest extends TestCase
 {
     public function testCastToString(): void

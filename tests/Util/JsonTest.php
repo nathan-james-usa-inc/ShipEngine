@@ -4,6 +4,7 @@ namespace AlwaysOpen\ShipEngine\Tests\Util;
 
 use AlwaysOpen\ShipEngine\Util\Json;
 
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -11,6 +12,7 @@ use PHPUnit\Framework\TestCase;
  * @covers \AlwaysOpen\ShipEngine\Util\JSON::encodeArray
  * @covers \AlwaysOpen\ShipEngine\Util\JSON::jsonize
  */
+#[CoversClass(Json::class)]
 final class JsonTest extends TestCase
 {
     public function testEncode(): void

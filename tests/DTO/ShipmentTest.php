@@ -3,18 +3,19 @@
 namespace AlwaysOpen\ShipEngine\Tests\DTO;
 
 use AlwaysOpen\ShipEngine\DTO\Shipment;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @covers \AlwaysOpen\ShipEngine\DTO\Shipment
  */
+#[CoversClass(Shipment::class)]
 class ShipmentTest extends TestCase
 {
     /**
      * @throws \Spatie\DataTransferObject\Exceptions\UnknownProperties
-     * @test
      */
-    public function shipmentDTOInstantiatesCorrectly(): void
+    public function testShipmentDTOInstantiatesCorrectly(): void
     {
         $json = json_decode('{
   "shipment_id": "se-28529731",

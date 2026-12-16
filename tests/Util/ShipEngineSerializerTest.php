@@ -3,6 +3,7 @@
 namespace AlwaysOpen\ShipEngine\Tests\Util;
 
 use AlwaysOpen\ShipEngine\Util\ShipEngineSerializer;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -17,6 +18,7 @@ use PHPUnit\Framework\TestCase;
  * @covers \AlwaysOpen\ShipEngine\ShipEngineConfig::merge
  * @package Util
  */
+#[CoversClass(ShipEngineSerializer::class)]
 final class ShipEngineSerializerTest extends TestCase
 {
     public function testSerializeDataToJson(): void

@@ -3,13 +3,14 @@
 namespace AlwaysOpen\ShipEngine\Tests\Util;
 
 use AlwaysOpen\ShipEngine\Util\Arr;
-
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @covers \AlwaysOpen\ShipEngine\Util\Arr::flatten
  * @covers \AlwaysOpen\ShipEngine\Util\Arr::subArray
  */
+#[CoversClass(Arr::class)]
 final class ArrTest extends TestCase
 {
     public function testFlatten(): void
@@ -22,8 +23,7 @@ final class ArrTest extends TestCase
 
         $new = Arr::flatten($old);
 
-        $this->assertCount(3, $new);
-        $this->assertContainsOnly('int', $new);
+        $this->assertSame([1, 2, 3], $new);
     }
     
     public function testSubArray(): void
